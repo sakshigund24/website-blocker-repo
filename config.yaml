@@ -1,0 +1,11 @@
+virus_total_api_key: "2f4fc6b09e33f0351336eda0047ea415c29863f5888746b629b5cadc117ea514"
+
+email:
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  username: "sakshigund2406@gmail.com"
+  password: "djlz gvjs gsjv blda"
+  from_addr: "sakshigund2406@gmail.com"
+
+log_file: "logs/actions.log"
+temp_password_valid_seconds: 900

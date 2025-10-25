@@ -102,7 +102,7 @@ def show_popup(root, msg, color="green"):
 # -------------------- Main App Class --------------------
 class App:
     def open_project_info(self):
-        html_path = os.path.abspath(r"D:\adv-malicious-website-blocker-repo\project_info.html")
+        html_path = os.path.abspath(r"D:\supraja submisions\adv-malicious-website-blocker-repo\project_info.html")
         if os.path.exists(html_path):
             webbrowser.open(f"file://{html_path}")
         else:

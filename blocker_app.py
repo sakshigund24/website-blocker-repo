@@ -1,9 +1,9 @@
 import tkinter as tk
 from tkinter import messagebox, simpledialog, filedialog, scrolledtext
+import webbrowser
 import random, string, smtplib, os
 from email.mime.text import MIMEText
-from email.header import Header
-# 📧 Email Config
+from email.header import Header# 📧 Email Config
 SENDER_EMAIL = "sakshigund2406@gmail.com"
 SENDER_PASSWORD = "djlz gvjs gsjv blda"  # Replace with Gmail App Password
 
@@ -96,11 +96,18 @@ def show_popup(root, msg, color="green"):
 
     tk.Label(popup, text=msg, font=("Arial", 10, "bold"), bg=color, fg="white").pack(expand=True, fill="both")
 
-    popup.after(2000, popup.destroy)  # auto close after 2s
+    popup.after(20000, popup.destroy)  # auto close after 2s
 
 
 # -------------------- Main App Class --------------------
 class App:
+    def open_project_info(self):
+        html_path = os.path.abspath(r"D:\adv-malicious-website-blocker-repo\project_info.html")
+        if os.path.exists(html_path):
+            webbrowser.open(f"file://{html_path}")
+        else:
+            messagebox.showerror("Error", "project_info.html not found.")
+
     def __init__(self, root, user_email):
         self.root = root
         self.root.title(f"Advanced Website Blocker - {user_email}")
@@ -108,6 +115,7 @@ class App:
         self.root.configure(bg="#e6f2ff")
         self.root.resizable(False, False)
         self.user_email = user_email
+
 
         # Header
         tk.Label(root, text="🚫 Advanced Malicious Website Blocker", font=("Arial", 18, "bold"),
@@ -137,6 +145,7 @@ class App:
         self.create_button(button_frame, "Upload URL File (.txt)", self.upload_url_file)
         self.create_button(button_frame, "Unblock Website", self.unblock_popup)
         self.create_button(button_frame, "Logout", self.logout)
+        self.create_button(button_frame, "View Project Info", self.open_project_info)
 
         # Status Label
         self.status_label = tk.Label(root, text="", font=("Arial", 12, "bold"), bg="#e6f2ff")
@@ -158,7 +167,7 @@ class App:
             url = "www." + url
 
         if is_malicious(url):
-            self.status_label.config(text=f"⚠️ {url} appears MALICIOUS!", fg="#cc0000")
+            self.status_label.config(text=f"⚠ {url} appears MALICIOUS!", fg="#cc0000")
 
             # Ask user if they want to block the site
             block_confirm = messagebox.askyesno("Confirm Block", f"The website {url} appears malicious.\nDo you want to block it?")
@@ -230,7 +239,7 @@ class App:
             if not url.startswith("www."):
                 url = "www." + url
             if is_malicious(url):
-                results[url] = "⚠️ MALICIOUS"
+                results[url] = "⚠ MALICIOUS"
                 block_website(url)
             else:
                 results[url] = " SAFE"
@@ -247,7 +256,7 @@ class App:
 
         for i, (url, status) in enumerate(results.items()):
             tag = f"row{i}"
-            color = "#0066cc" if "MALICIOUS" in status else "#0066cc"
+            color = "#cc0000" if "MALICIOUS" in status else "#00cc22"
             bg_color = "#f2f2f2" if i % 2 == 0 else "#ffffff"
             result_text.insert("end", f"{url} → {status}\n", tag)
             result_text.tag_config(tag, foreground=color, background=bg_color)
